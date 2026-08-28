@@ -1,0 +1,281 @@
+/* ZAN industry partner section; replaces the legacy #global presentation. */
+section#global {
+  display: none !important;
+}
+
+body.industry-partner-active .btn-cta,
+body.industry-partner-active .btn-cta-close_magnet {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* One continuous sky canvas for Partner → Journey → Team. */
+body.body {
+  background-color: #b9d8e6;
+  background-image:
+    linear-gradient(rgba(17, 65, 101, .08), rgba(17, 65, 101, .08)),
+    url('/assets/reference/sky-hero.webp');
+  background-position: center, center;
+  background-size: auto, cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.zan-partner-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #17324d;
+  font-family: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zan-partner-section::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(
+    180deg,
+    #e7f2f6 0%,
+    rgba(231, 242, 246, .94) 7%,
+    rgba(231, 242, 246, .62) 20%,
+    rgba(231, 242, 246, .18) 38%,
+    rgba(231, 242, 246, 0) 54%
+  );
+}
+
+/* Blend the opening sky into this section instead of ending on a flat block. */
+.sky-bg_about_grad-over {
+  background: linear-gradient(
+    180deg,
+    #015aa9 0%,
+    #8fc2d7 48%,
+    #d7ebf3 78%,
+    #e7f2f6 100%
+  ) !important;
+}
+
+.zan-partner-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(420px, .92fr) minmax(520px, 1.08fr);
+  align-items: center;
+  width: min(1360px, 88vw);
+  min-height: 100vh;
+  padding: 11vh 0 10vh;
+  margin: 0 auto;
+  gap: clamp(42px, 5vw, 86px);
+}
+
+.zan-partner-left {
+  align-self: center;
+  max-width: 520px;
+}
+
+.zan-partner-title {
+  margin: 0 0 26px;
+  color: #17334f;
+  font-size: clamp(64px, 5vw, 82px);
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: .005em;
+}
+
+.zan-partner-copy {
+  max-width: 500px;
+}
+
+.zan-partner-copy p {
+  margin: 0;
+  color: rgba(23, 50, 77, .74);
+  font-size: 14px;
+  line-height: 1.86;
+  letter-spacing: .012em;
+}
+
+.zan-partner-copy strong {
+  color: #17324d;
+  font-weight: 820;
+}
+
+.zan-partner-actions {
+  margin-top: 28px;
+}
+
+.zan-partner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 8px 10px 8px 22px;
+  color: #17324d;
+  font-size: 15px;
+  font-weight: 780;
+  letter-spacing: .04em;
+  text-decoration: none !important;
+  background: rgba(255, 255, 255, .36);
+  border: 1px solid rgba(23, 50, 77, .26);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(65, 119, 148, .08), inset 0 0 0 1px rgba(255, 255, 255, .24);
+  backdrop-filter: blur(7px);
+  gap: 14px;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.zan-partner-link:hover {
+  background: rgba(255, 255, 255, .52);
+  box-shadow: 0 14px 34px rgba(65, 119, 148, .12), inset 0 0 0 1px rgba(255, 255, 255, .34);
+  transform: translateY(-1px);
+}
+
+.zan-partner-plane {
+  display: grid;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  color: #fff;
+  background: #17324d;
+  border-radius: 50%;
+  place-items: center;
+}
+
+.zan-partner-plane svg {
+  width: 19px;
+  height: 19px;
+  transform: rotate(34deg);
+  transition: transform .22s ease;
+}
+
+.zan-partner-link:hover .zan-partner-plane svg {
+  transform: translateX(3px) rotate(34deg);
+}
+
+.zan-partner-intern {
+  width: max-content;
+  padding-left: 15px;
+  margin-top: 24px;
+  border-left: 2px solid rgba(22, 157, 203, .76);
+}
+
+.zan-partner-intern-label {
+  margin-bottom: 7px;
+  color: #178fbb;
+  font-size: 10px;
+  font-weight: 820;
+  letter-spacing: .13em;
+}
+
+.zan-partner-intern-main {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.zan-partner-intern-role {
+  color: rgba(23, 50, 77, .76);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+
+.zan-partner-intern-name {
+  color: #17324d;
+  font-size: 20px;
+  font-weight: 860;
+  letter-spacing: .055em;
+}
+
+.zan-partner-brand {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 590px;
+  text-align: center;
+  text-decoration: none !important;
+  transition: transform .24s ease;
+}
+
+.zan-partner-brand:hover {
+  transform: translateY(-2px);
+}
+
+.zan-partner-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(70, 135, 165, .06));
+}
+
+.zan-partner-company-name {
+  margin-top: 18px;
+  color: #183552;
+  font-size: clamp(19px, 1.28vw, 24px);
+  font-weight: 820;
+  line-height: 1.35;
+  letter-spacing: .055em;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+}
+
+/* Hold the partner introduction in view while the visitor reads it. */
+@media (min-width: 1051px) {
+  .zan-partner-section {
+    min-height: 175svh;
+    overflow: clip;
+  }
+
+  .zan-partner-inner {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100svh;
+  }
+}
+
+@media (max-width: 1050px) {
+  .zan-partner-inner {
+    grid-template-columns: 1fr;
+    padding: 120px 0;
+    gap: 56px;
+  }
+
+  .zan-partner-left {
+    max-width: 620px;
+  }
+
+  .zan-partner-brand {
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 680px) {
+  .zan-partner-inner {
+    width: min(92vw, 620px);
+    padding: 96px 0 92px;
+  }
+
+  .zan-partner-title {
+    font-size: 50px;
+  }
+
+  .zan-partner-copy p {
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  .zan-partner-intern-main {
+    gap: 10px;
+  }
+
+  .zan-partner-intern-role {
+    font-size: 13px;
+  }
+
+  .zan-partner-intern-name {
+    font-size: 18px;
+  }
+}

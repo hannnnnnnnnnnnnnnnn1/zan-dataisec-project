@@ -1,0 +1,21 @@
+:root {
+  --zan-english-display-font: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
+ * Keep the existing scale and layout, while matching the English display
+ * headings to the TEAM MEMBERS title face.
+ */
+.hero-s_title-l .h2,
+.phase h1,
+.final-copy h1,
+.landing h1,
+.hero-title,
+.project-journey__heading .journey-stage-title,
+.journey-card__title,
+.journey-detail__title,
+.journey-detail__gallery h3,
+.journey-detail__next h3,
+.team-members-section .gallery-heading h1 {
+  font-family: var(--zan-english-display-font) !important;
+}

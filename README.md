@@ -47,7 +47,7 @@ For a repository named `YOUR_USERNAME.github.io`, the public address is:
 https://YOUR_USERNAME.github.io/
 ```
 
-The Vite configuration detects GitHub Actions and uses the correct Pages base path automatically. All project files except `node_modules/` and `dist/` should be committed, including `index.html`, `zan-content.js`, `Jesko Jets_files/`, `package.json`, `package-lock.json`, `vite.config.js`, and `.github/workflows/deploy-pages.yml`.
+The Vite configuration detects GitHub Actions and uses the correct Pages base path automatically. All project files except `node_modules/` and `dist/` should be committed, including `index.html`, `Jesko Jets_files/`, `package.json`, `package-lock.json`, `vite.config.js`, and `.github/workflows/deploy-pages.yml`.
 
 ## Interaction
 

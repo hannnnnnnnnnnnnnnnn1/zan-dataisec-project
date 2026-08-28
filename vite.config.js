@@ -15,7 +15,6 @@ export default defineConfig({
         await cp(resolve('Jesko Jets_files'), resolve('dist', 'Jesko Jets_files'), {
           recursive: true,
         });
-        await cp(resolve('zan-content.js'), resolve('dist', 'zan-content.js'));
       },
     },
   ],
