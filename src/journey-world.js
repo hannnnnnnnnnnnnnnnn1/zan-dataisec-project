@@ -1,10 +1,12 @@
+const asset = path => `${import.meta.env.BASE_URL}${path}`;
+
 const journeyStages = [
-  {id:'01',title:'PROJECT',subtitle:'企業命題與專案起點',description:['本專案起源於智安數據科技提出的 DAM+ 上雲服務需求。現有 DAM+ 已具備資料庫活動監控、稽核、異常偵測、告警與法規遵循等功能，但目前主要應用於地端環境，對於中小企業、小型商家等缺乏專業資訊人力的使用者而言，仍存在導入成本高、部署與維運門檻較高等問題。','我們以「如何讓 DAM+ 更適合中小型企業使用」作為整個專案的起點，從企業需求、目標市場與實際使用情境出發，重新思考 DAM+ 轉型為 SaaS 雲端服務後的產品定位與使用方式。','在這個階段，我們先釐清 DAM+ 為什麼需要上雲、目標使用者是誰，以及現有產品在新市場中可能面臨哪些使用與商業挑戰，再逐步確立後續各項研究、設計與技術工作的方向，作為整段產學合作的共同起點。'],tags:['BRIEF','SCOPE','GOAL'],previewImage:'/assets/journey/project-team-photo.png'},
-  {id:'02',title:'RESEARCH',subtitle:'市場與使用者研究',description:'透過市場調查、使用者需求、深度訪談與競品分析，將蒐集到的資訊整理成後續產品設計可以使用的研究證據。',tags:['MARKET','USER','INTERVIEW'],previewImage:'/assets/journey/research-data-overview.png'},
-  {id:'03',title:'MARKETING',subtitle:'行銷推廣策略',description:'以市場洞察為基礎，規劃 IG、Threads、Facebook 與短影音內容，串接展前觸及、現場導流與展後延伸，建立 DAM+ 的社群推廣路徑。',tags:['SOCIAL','CONTENT','GTM'],previewImage:'/assets/journey/marketing-gtm-overview.png'},
-  {id:'04',title:'DESIGN',subtitle:'UI / UX 設計',description:'將研究結果轉化成 SaaS 服務流程、方案選擇與更直覺的產品介面，降低非 IT 使用者理解資安工具的門檻。',tags:['UI','UX','PROTOTYPE'],previewImage:'',previewVideo:'/assets/journey/uiux-preview.mp4?v=20260824'},
-  {id:'05',title:'BUSINESS',subtitle:'商模與服務策略',description:'依客戶規模與使用情境規劃服務方案、功能組合與訂閱定價，整合雲端營運成本與獲利預測，建立可持續的商業模式。',tags:['PRICING','PACKAGE','REVENUE'],previewImage:'/assets/journey/business-pricing-plans.png'},
-  {id:'06',title:'CLOUD',subtitle:'雲端架構',description:'規劃 DAM+ 雲端部署架構，以負載平衡、高可用代理、分散式資料庫與 Kubernetes 叢集支援多節點服務、擴充與穩定運行。',tags:['HA','KUBERNETES','SCALABILITY'],previewImage:'/assets/journey/cloud-multicloud-strategy.png'}
+  {id:'01',title:'PROJECT',subtitle:'企業命題與專案起點',description:['本專案起源於智安數據科技提出的 DAM+ 上雲服務需求。現有 DAM+ 已具備資料庫活動監控、稽核、異常偵測、告警與法規遵循等功能，但目前主要應用於地端環境，對於中小企業、小型商家等缺乏專業資訊人力的使用者而言，仍存在導入成本高、部署與維運門檻較高等問題。','我們以「如何讓 DAM+ 更適合中小型企業使用」作為整個專案的起點，從企業需求、目標市場與實際使用情境出發，重新思考 DAM+ 轉型為 SaaS 雲端服務後的產品定位與使用方式。','在這個階段，我們先釐清 DAM+ 為什麼需要上雲、目標使用者是誰，以及現有產品在新市場中可能面臨哪些使用與商業挑戰，再逐步確立後續各項研究、設計與技術工作的方向，作為整段產學合作的共同起點。'],tags:['BRIEF','SCOPE','GOAL'],previewImage:asset('assets/journey/project-team-photo.png')},
+  {id:'02',title:'RESEARCH',subtitle:'市場與使用者研究',description:'透過市場調查、使用者需求、深度訪談與競品分析，將蒐集到的資訊整理成後續產品設計可以使用的研究證據。',tags:['MARKET','USER','INTERVIEW'],previewImage:asset('assets/journey/research-data-overview.png')},
+  {id:'03',title:'MARKETING',subtitle:'行銷推廣策略',description:'以市場洞察為基礎，規劃 IG、Threads、Facebook 與短影音內容，串接展前觸及、現場導流與展後延伸，建立 DAM+ 的社群推廣路徑。',tags:['SOCIAL','CONTENT','GTM'],previewImage:asset('assets/journey/marketing-gtm-overview.png')},
+  {id:'04',title:'DESIGN',subtitle:'UI / UX 設計',description:'將研究結果轉化成 SaaS 服務流程、方案選擇與更直覺的產品介面，降低非 IT 使用者理解資安工具的門檻。',tags:['UI','UX','PROTOTYPE'],previewImage:'',previewVideo:asset('assets/journey/uiux-preview.mp4?v=20260824')},
+  {id:'05',title:'BUSINESS',subtitle:'商模與服務策略',description:'依客戶規模與使用情境規劃服務方案、功能組合與訂閱定價，整合雲端營運成本與獲利預測，建立可持續的商業模式。',tags:['PRICING','PACKAGE','REVENUE'],previewImage:asset('assets/journey/business-pricing-plans.png')},
+  {id:'06',title:'CLOUD',subtitle:'雲端架構',description:'規劃 DAM+ 雲端部署架構，以負載平衡、高可用代理、分散式資料庫與 Kubernetes 叢集支援多節點服務、擴充與穩定運行。',tags:['HA','KUBERNETES','SCALABILITY'],previewImage:asset('assets/journey/cloud-multicloud-strategy.png')}
 ];
 
 document.addEventListener('DOMContentLoaded', () => {

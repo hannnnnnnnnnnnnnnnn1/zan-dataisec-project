@@ -1,5 +1,7 @@
 import { teamMembers } from './data/team-members.js';
 
+const asset = path => `${import.meta.env.BASE_URL}${path}`;
+
 const gallery = document.querySelector('.team-members-section .member-gallery');
 const teamSection = document.querySelector('.team-members-section');
 const profile = teamSection?.querySelector('.team-profile');
@@ -15,7 +17,7 @@ if (gallery) {
         <span class="badge-stars" aria-hidden="true">✶ ✶ ✶</span>
         <span class="badge-email" aria-hidden="true"><b>CREW ID</b><small>${member.id}</small></span>
         <span class="badge-mark" aria-hidden="true">ZAN<br>STUDIO</span>
-        <img class="badge-barcode" src="/assets/reference/credential-barcode-reference.svg" alt="" aria-hidden="true">
+        <img class="badge-barcode" src="${asset('assets/reference/credential-barcode-reference.svg')}" alt="" aria-hidden="true">
       </button>
     </div>
   `).join('');
