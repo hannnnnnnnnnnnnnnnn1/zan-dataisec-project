@@ -6,6 +6,74 @@ const gallery = document.querySelector('.team-members-section .member-gallery');
 const teamSection = document.querySelector('.team-members-section');
 const profile = teamSection?.querySelector('.team-profile');
 const closeProfileButton = profile?.querySelector('.team-profile__close');
+const workLightbox = document.createElement('div');
+
+if (profile) {
+  workLightbox.className = 'team-work-lightbox';
+  workLightbox.setAttribute('aria-hidden', 'true');
+  workLightbox.innerHTML = '<div class="team-work-lightbox__frame" role="dialog" aria-modal="true" aria-label="成果圖片預覽"><button class="team-work-lightbox__close" type="button" aria-label="關閉圖片預覽">×</button><div class="team-work-lightbox__preview"></div><a class="team-work-lightbox__demo" target="_blank" rel="noopener noreferrer">OPEN DEMO ↗</a></div>';
+  profile.append(workLightbox);
+}
+
+const workLightboxPreview = workLightbox.querySelector('.team-work-lightbox__preview');
+const closeWorkLightboxButton = workLightbox.querySelector('.team-work-lightbox__close');
+const workLightboxDemo = workLightbox.querySelector('.team-work-lightbox__demo');
+
+function closeWorkPreview() {
+  workLightbox.classList.remove('is-open');
+  workLightbox.setAttribute('aria-hidden', 'true');
+  const video = workLightbox.querySelector('video');
+  video?.pause();
+}
+
+function openWorkPreview(work) {
+  if (!workLightboxPreview) return;
+  const preview = work.cloneNode(true);
+  preview.classList.add('team-work-lightbox__card');
+  preview.removeAttribute('href');
+  preview.removeAttribute('target');
+  preview.removeAttribute('rel');
+  preview.removeAttribute('aria-label');
+  const sourceStyle = getComputedStyle(work);
+  const imageLayerStart = sourceStyle.backgroundImage.lastIndexOf('url(');
+  preview.style.backgroundColor = sourceStyle.backgroundColor;
+  preview.style.backgroundImage = imageLayerStart >= 0 ? sourceStyle.backgroundImage.slice(imageLayerStart) : 'none';
+  preview.style.backgroundPosition = 'center';
+  preview.style.backgroundRepeat = 'no-repeat';
+  preview.style.backgroundSize = 'contain';
+  workLightboxPreview.replaceChildren(preview);
+  const previewVideo = preview.querySelector('video');
+  previewVideo?.play().catch(() => {});
+  const destination = work.getAttribute('href');
+  workLightboxDemo?.toggleAttribute('hidden', !destination);
+  if (destination && workLightboxDemo) workLightboxDemo.href = destination;
+  workLightbox.classList.add('is-open');
+  workLightbox.setAttribute('aria-hidden', 'false');
+  window.requestAnimationFrame(() => closeWorkLightboxButton?.focus());
+}
+
+profile?.querySelectorAll('.team-profile__work').forEach((work) => {
+  if (work.tagName !== 'A') {
+    work.tabIndex = 0;
+    work.setAttribute('role', 'button');
+  }
+  work.setAttribute('aria-haspopup', 'dialog');
+  work.addEventListener('click', (event) => {
+    event.preventDefault();
+    openWorkPreview(work);
+  });
+  work.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openWorkPreview(work);
+    }
+  });
+});
+
+closeWorkLightboxButton?.addEventListener('click', closeWorkPreview);
+workLightbox.addEventListener('click', (event) => {
+  if (event.target === workLightbox) closeWorkPreview();
+});
 
 if (gallery) {
   gallery.innerHTML = teamMembers.map((member, index) => `
@@ -67,6 +135,7 @@ function openProfile(index) {
 
 function closeProfile() {
   if (!profile) return;
+  closeWorkPreview();
   profile.classList.remove('is-open');
   profile.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('team-profile-open');
@@ -79,7 +148,9 @@ gallery?.addEventListener('click', (event) => {
 
 closeProfileButton?.addEventListener('click', closeProfile);
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && profile?.classList.contains('is-open')) closeProfile();
+  if (event.key !== 'Escape') return;
+  if (workLightbox.classList.contains('is-open')) closeWorkPreview();
+  else if (profile?.classList.contains('is-open')) closeProfile();
 });
 
 document.querySelectorAll('a[aria-label="團隊成員"], a.menu-item').forEach((link) => {
