@@ -384,9 +384,13 @@ body.team-profile-open .team-members-section { z-index: 1000; }
   .team-members-section .gallery-wrap { transform: none; }
   .team-members-section .gallery-heading { position: relative; top: auto; left: auto; margin: 0 0 34px; transform: none; white-space: normal; }
   .team-members-section .gallery-heading h1 { font-size: clamp(42px, 15vw, 58px); line-height: .86; }
-  .team-members-section .card-fan { display: grid; grid-template-columns: minmax(0, 260px); justify-content: center; align-items: start; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0 0 12px; overflow: visible; perspective: none; gap: 24px; }
-  .team-members-section .credential-slot { width: min(76vw, 260px); flex: none; margin: 0; }
+  .team-members-section .card-fan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: center; align-items: start; width: min(90vw, 420px); height: auto; min-height: 0; margin: 0 auto; padding: 0 0 12px; overflow: visible; perspective: none; gap: 18px; }
+  .team-members-section .credential-slot { width: 100%; flex: none; margin: 0; }
   .team-members-section .credential-slot:nth-child(n) { transform: none; }
+}
+
+@media (max-width: 360px) {
+  .team-members-section .card-fan { grid-template-columns: minmax(0, 230px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

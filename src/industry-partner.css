@@ -259,6 +259,9 @@ body.body {
   }
 
   .zan-partner-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: min(92vw, 620px);
     min-height: 0;
     padding: 88px 0 76px;
@@ -277,13 +280,16 @@ body.body {
   .zan-partner-brand {
     position: relative;
     z-index: 0;
-    width: min(100%, 430px);
+    order: 2;
+    align-self: center;
+    width: min(82vw, 360px);
     margin-inline: auto;
   }
 
   .zan-partner-left {
     position: relative;
     z-index: 1;
+    order: 1;
   }
 
   .zan-partner-company-name {
