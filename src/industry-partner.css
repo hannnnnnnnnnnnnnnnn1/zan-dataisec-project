@@ -253,18 +253,42 @@ body.body {
 }
 
 @media (max-width: 680px) {
+  .zan-partner-section {
+    min-height: 0;
+    overflow: visible;
+  }
+
   .zan-partner-inner {
     width: min(92vw, 620px);
-    padding: 96px 0 92px;
+    min-height: 0;
+    padding: 88px 0 76px;
+    gap: 42px;
   }
 
   .zan-partner-title {
-    font-size: 50px;
+    font-size: clamp(42px, 13vw, 54px);
   }
 
   .zan-partner-copy p {
-    font-size: 13px;
-    line-height: 1.72;
+    font-size: 16px;
+    line-height: 1.82;
+  }
+
+  .zan-partner-brand {
+    position: relative;
+    z-index: 0;
+    width: min(100%, 430px);
+    margin-inline: auto;
+  }
+
+  .zan-partner-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .zan-partner-company-name {
+    margin-top: 12px;
+    font-size: 18px;
   }
 
   .zan-partner-intern-main {
